@@ -6498,7 +6498,6 @@ GameObject:
   m_Component:
   - component: {fileID: 651800050}
   - component: {fileID: 651800049}
-  - component: {fileID: 651800051}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -6555,24 +6554,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &651800051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 651800048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f32bdf6d9c817f544b4806851c3e4c23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  enemyPrefabs:
-  - {fileID: 4744834957053058479, guid: e461b19670f74b945bc73ed42d05bbff, type: 3}
-  baseEnemies: 8
-  enemiesPerSecond: 2
-  timeBetweenWaves: 5
-  difficultyScalingFactor: 0.75
 --- !u!1001 &680422437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7644,7 +7625,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34950abab46b8a84f99e70b3b4181cc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaseHealth
-  maxHealth: 100
+  maxHealth: 5
+  maxLives: 2
+  clearPause: 2
+  surviveTime: 300
 --- !u!4 &847573317
 Transform:
   m_ObjectHideFlags: 0
@@ -9825,9 +9809,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e19eb54bc88a024197052159d58114c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPrefab: {fileID: 4744834957053058479, guid: e461b19670f74b945bc73ed42d05bbff, type: 3}
-  spawnInterval: 0.5
-  maxEnemies: 0
+  enemyPrefabs:
+  - {fileID: 4744834957053058479, guid: e461b19670f74b945bc73ed42d05bbff, type: 3}
+  baseEnemies: 100
+  enemiesPerSecond: 5
+  timeBetweenWaves: 5
+  difficultyScalingFactor: 0.75
 --- !u!4 &1031889115
 Transform:
   m_ObjectHideFlags: 0
