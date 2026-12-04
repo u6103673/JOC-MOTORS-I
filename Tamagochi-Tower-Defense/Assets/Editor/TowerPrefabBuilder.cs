@@ -45,19 +45,19 @@ public static class TowerPrefabBuilder {
         Projectile bullet = BuildBullet();
 
         // 4) Torres
-        var mg = BuildTower<MachineGunTower>("MachineGunTower", "mg", 0.42f, "Metralleta", 80, out GameObject mgRoot);
+        var mg = BuildTower<MachineGunTower>("MachineGunTower", "mg", 0.42f, "Metralleta", out GameObject mgRoot);
         SetRef(mg, "bulletPrefab", bullet);
         Save(mgRoot, "MachineGunTower");
 
-        var laser = BuildTower<LaserTower>("LaserTower", "laser", 0.42f, "Laser", 250, out GameObject laserRoot);
+        var laser = BuildTower<LaserTower>("LaserTower", "laser", 0.42f, "Laser", out GameObject laserRoot);
         SetRef(laser, "beamMaterial", fxSprite);
         Save(laserRoot, "LaserTower");
 
-        var flame = BuildTower<FlamethrowerTower>("FlamethrowerTower", "flame", 0.4f, "Lanzallamas", 150, out GameObject flameRoot);
+        var flame = BuildTower<FlamethrowerTower>("FlamethrowerTower", "flame", 0.4f, "Lanzallamas", out GameObject flameRoot);
         SetRef(flame, "flameMaterial", fxSoft);
         Save(flameRoot, "FlamethrowerTower");
 
-        var cannon = BuildTower<CannonTower>("CannonTower", "cannon", 0.44f, "Cañón explosivo", 200, out GameObject cannonRoot);
+        var cannon = BuildTower<CannonTower>("CannonTower", "cannon", 0.44f, "Cañón explosivo", out GameObject cannonRoot);
         SetRef(cannon, "shellPrefab", shell);
         Save(cannonRoot, "CannonTower");
 
@@ -68,7 +68,7 @@ public static class TowerPrefabBuilder {
 
     // ---------------------------------------------------------------- torres
 
-    private static T BuildTower<T>(string objName, string prefix, float muzzleX, string displayName, int cost, out GameObject root)
+    private static T BuildTower<T>(string objName, string prefix, float muzzleX, string displayName, out GameObject root)
         where T : Tower {
         root = new GameObject(objName);
         AddSprite(root, LoadSprite($"{prefix}_base"), 5);
@@ -89,7 +89,6 @@ public static class TowerPrefabBuilder {
 
         T tower = root.AddComponent<T>();
         tower.displayName = displayName;
-        tower.cost = cost;
         SetRef(tower, "turret", turret.transform);
         SetRef(tower, "firePoint", fire.transform);
         SetRef(tower, "muzzleFlash", flash);
