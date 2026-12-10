@@ -54,13 +54,13 @@ public class StatsManager : MonoBehaviour
         }
     }
 
-    private void Feed(float amount = 25f)
+    public void Feed(float amount = 25f)
     {
         currentHunger = Mathf.Clamp(currentHunger + amount, 0f, maxStat);
         UpdateUI();
     }
 
-    private void Clean(float amount = 25f)
+    public void Clean(float amount = 25f)
     {
         currentHygiene = Mathf.Clamp(currentHygiene + amount, 0f, maxStat);
         UpdateUI();
