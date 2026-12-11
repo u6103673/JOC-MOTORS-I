@@ -272,7 +272,7 @@ public class BuildManager : MonoBehaviour {
             name.text = "<b>[" + (i + 1) + "]</b> " + t.displayName;
             sb.price = NewText("Price", rt, 34, TextAnchor.MiddleCenter, new Vector2(0f, -88f), new Vector2(w, 44f));
             sb.price.fontStyle = FontStyle.Bold;
-            sb.price.text = "$" + t.Price;
+            sb.price.text = Economy.Symbol + " " + t.Price;
 
             buttons.Add(sb);
         }
