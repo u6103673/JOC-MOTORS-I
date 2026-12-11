@@ -33,7 +33,7 @@ public class LaserTower : Tower {
     private float firingTime;  // segundos de disparo acumulados (0..overheatAfter)
     private bool overheated;
     private float cooldownLeft;
-
+    public override TowerType Type => TowerType.Laser;
     protected override void Awake() {
         base.Awake();
         if (beamMaterial == null) beamMaterial = new Material(Shader.Find("Sprites/Default"));

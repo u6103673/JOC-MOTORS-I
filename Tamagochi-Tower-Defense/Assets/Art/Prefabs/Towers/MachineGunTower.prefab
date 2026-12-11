@@ -228,13 +228,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MachineGunTower
   displayName: Metralleta
-  cost: 80
   turnSpeed: 540
   aimTolerance: 8
   turret: {fileID: 1288455770091728835}
   firePoint: {fileID: 4560467756873276810}
   muzzleFlash: {fileID: 3266137253597571479}
+  lifetime: 40
+  warnTime: 8
+  showLifeBar: 1
   range: 3.5
+  price: 100
   damage: 6
   fireRate: 8
   bulletSpeed: 14

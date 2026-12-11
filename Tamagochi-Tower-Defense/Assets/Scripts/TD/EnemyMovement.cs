@@ -17,7 +17,7 @@ public class EnemyMovement : MonoBehaviour {
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private float hitRadius = 0.3f;
     [SerializeField, Tooltip("Vida que le quita a la base si llega al final del camino")] private float damageToBase = 1f;
-
+    [SerializeField, Tooltip("Quins tipus de torreta poden escollir aquest enemic com a objectiu")]private TowerType targetableBy = TowerType.All;
     private Transform target;
     private int pathIndex = 0;
 
@@ -58,6 +58,11 @@ public class EnemyMovement : MonoBehaviour {
             if (target == null) return pathIndex * 1000f;
             return pathIndex * 1000f - Vector2.Distance(transform.position, target.position);
         }
+    }
+
+    /// <summary>Les torretes han de cridar-ho abans d'escollir un enemic com a objectiu.</summary>
+    public bool CanBeTargetedBy(TowerType tower) {
+    return (targetableBy & tower) != 0;
     }
 
     public Vector2 Velocity {

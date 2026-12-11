@@ -15,6 +15,7 @@ public class CannonTower : Tower {
     public override int Price => price;
 
     private float cooldown;
+    public override TowerType Type => TowerType.Cannon;
 
     protected override Vector2 GetAimPoint(EnemyMovement e) {
         // Calcula donde estara el enemigo cuando llegue el obus, siguiendo el camino (curvas incluidas).

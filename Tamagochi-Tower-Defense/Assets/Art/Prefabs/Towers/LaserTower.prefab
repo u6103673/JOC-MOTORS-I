@@ -106,13 +106,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserTower
   displayName: Laser
-  cost: 250
   turnSpeed: 540
   aimTolerance: 8
   turret: {fileID: 5325859344720280899}
   firePoint: {fileID: 822019478838882815}
   muzzleFlash: {fileID: 7756500955985640227}
+  lifetime: 60
+  warnTime: 8
+  showLifeBar: 1
   range: 5
+  price: 300
   minDps: 12
   maxDps: 60
   rampTime: 2.5
@@ -121,6 +124,8 @@ MonoBehaviour:
   coolColor: {r: 0.2, g: 0.95, b: 1, a: 1}
   hotColor: {r: 1, g: 0.35, b: 0.6, a: 1}
   beamMaterial: {fileID: 2100000, guid: 7af52a39f3635874a9669187d528796e, type: 2}
+  overheatAfter: 5
+  cooldownDuration: 3
 --- !u!1 &6507975310366990662
 GameObject:
   m_ObjectHideFlags: 0

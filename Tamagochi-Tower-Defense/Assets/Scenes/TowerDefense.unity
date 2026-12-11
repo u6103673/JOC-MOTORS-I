@@ -6497,18 +6497,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &651800051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 651800048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f32bdf6d9c817f544b4806851c3e4c23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1001 &680422437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9652,10 +9640,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   enemyPrefabs:
   - {fileID: 4744834957053058479, guid: e461b19670f74b945bc73ed42d05bbff, type: 3}
+  - {fileID: 5415391539006619841, guid: 7e44a798dd920d142920f3fb8aa1e299, type: 3}
+  - {fileID: 3852424243067815810, guid: 416f1c59636a71f418422b85d0cd0721, type: 3}
+  - {fileID: 2572565458089711227, guid: fa9e5b9a22bd7fe40ab0c490b4e900d5, type: 3}
+  - {fileID: 1182399764496782403, guid: 1e1584e57fee5d247990ab83feafecf3, type: 3}
+  - {fileID: 2146798198945355556, guid: c4e230a51c66a364eac970dd795fd705, type: 3}
+  specialEnemies:
+  - name: Speedster
+    prefab: {fileID: 5415391539006619841, guid: 7e44a798dd920d142920f3fb8aa1e299, type: 3}
+    unlockWave: 2
+    weight: 0.6
+  - name: Tank
+    prefab: {fileID: 3852424243067815810, guid: 416f1c59636a71f418422b85d0cd0721, type: 3}
+    unlockWave: 3
+    weight: 0.6
+  - name: Ghost
+    prefab: {fileID: 2572565458089711227, guid: fa9e5b9a22bd7fe40ab0c490b4e900d5, type: 3}
+    unlockWave: 4
+    weight: 0.4
+  - name: GhostTank
+    prefab: {fileID: 1182399764496782403, guid: 1e1584e57fee5d247990ab83feafecf3, type: 3}
+    unlockWave: 6
+    weight: 0.2
+  - name: GhostSpeedster
+    prefab: {fileID: 2146798198945355556, guid: c4e230a51c66a364eac970dd795fd705, type: 3}
+    unlockWave: 7
+    weight: 0.2
   baseEnemies: 8
   enemiesPerSecond: 0.5
   timeBetweenWaves: 5
   difficultyScalingFactor: 0.75
+  spawnRateIncreasePerWave: 0.1
+  maxEnemiesPerSecond: 3
+  specialChanceStart: 0.2
+  specialChancePerWave: 0.08
+  maxSpecialChance: 0.7
 --- !u!4 &1031889115
 Transform:
   m_ObjectHideFlags: 0
@@ -10368,7 +10387,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6.3100634
+  orthographic size: 6.5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -10393,7 +10412,7 @@ Transform:
   m_GameObject: {fileID: 1087712528}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.27, y: 0.23, z: -10}
+  m_LocalPosition: {x: 1.6, y: 0.23, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19108,6 +19127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Economy
   startingMoney: 200
+  cheatAmount: 100
 --- !u!4 &2066687544
 Transform:
   m_ObjectHideFlags: 0

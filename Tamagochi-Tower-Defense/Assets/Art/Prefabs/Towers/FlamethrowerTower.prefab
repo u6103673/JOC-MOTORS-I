@@ -106,13 +106,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlamethrowerTower
   displayName: Lanzallamas
-  cost: 150
   turnSpeed: 540
   aimTolerance: 8
   turret: {fileID: 8450469015587513941}
   firePoint: {fileID: 4589987665322253203}
   muzzleFlash: {fileID: 6184317482884879359}
+  lifetime: 60
+  warnTime: 8
+  showLifeBar: 1
   range: 2.3
+  price: 150
   coneAngle: 36
   dps: 22
   burnDps: 10
