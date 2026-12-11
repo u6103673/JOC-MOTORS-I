@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class PetMovement : MonoBehaviour
 {
     public float speed = 3f;
-    public bool canMove = true;
     private Vector2 targetPosition;
     private bool isMoving = false;
 
@@ -13,23 +12,8 @@ public class PetMovement : MonoBehaviour
         targetPosition = transform.position;
     }
 
-    public void SetCanMove(bool value)
-    {
-        canMove = value;
-        if (!canMove)
-        {
-            isMoving = false;
-        }
-    }
-
     void Update()
     {
-        //Si no es pot moure tornem
-        if (!canMove)
-        {
-            return;
-        }
-
         //Detectem el clic del ratolí a la pantalla
         if(Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {

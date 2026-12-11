@@ -11,7 +11,7 @@ public class EnemyHealth : MonoBehaviour {
     public static event Action<EnemyHealth> Died;
 
     [SerializeField] private float maxHealth = 100f;
-    [SerializeField, Tooltip("Dinero que da al morir")] private int reward = 20;
+    [SerializeField] private int reward = 10;
     [SerializeField] private bool showHealthBar = true;
 
     public int Reward => reward;

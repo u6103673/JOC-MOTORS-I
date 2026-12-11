@@ -7,7 +7,6 @@ using UnityEngine;
 public class FlamethrowerTower : Tower {
     [Header("Lanzallamas")]
     [SerializeField] private float range = 2.3f;
-    [SerializeField, Tooltip("Precio en la tienda")] private int price = 250;
     [SerializeField, Tooltip("Apertura total del cono en grados")] private float coneAngle = 36f;
     [SerializeField, Tooltip("Daño por segundo a todo enemigo dentro del cono")] private float dps = 22f;
     [SerializeField, Tooltip("Daño por segundo de la quemadura")] private float burnDps = 10f;
@@ -16,7 +15,6 @@ public class FlamethrowerTower : Tower {
     [SerializeField, Tooltip("Material tipo Sprites/Default con la textura soft.png")] private Material flameMaterial;
 
     public override float Range => range;
-    public override int Price => price;
 
     private ParticleSystem flames;
     private bool emitting;
