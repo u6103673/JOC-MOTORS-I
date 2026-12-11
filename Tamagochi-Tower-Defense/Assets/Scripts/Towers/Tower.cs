@@ -6,9 +6,8 @@ using UnityEngine;
 /// como ataca.
 /// </summary>
 public abstract class Tower : MonoBehaviour {
-    [Header("Info (para la tienda / colocacion)")]
+    [Header("Info (para la tienda)")]
     public string displayName = "Torre";
-    public int cost = 100;
 
     [Header("Puntería")]
     [SerializeField] protected float turnSpeed = 540f;

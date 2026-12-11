@@ -9,6 +9,7 @@ using UnityEngine;
 public class LaserTower : Tower {
     [Header("Laser")]
     [SerializeField] private float range = 5f;
+    [SerializeField, Tooltip("Precio en la tienda")] private int price = 500;
     [SerializeField, Tooltip("Daño por segundo recien encendido")] private float minDps = 12f;
     [SerializeField, Tooltip("Daño por segundo con el laser al maximo")] private float maxDps = 60f;
     [SerializeField, Tooltip("Segundos de disparo continuo hasta el maximo daño")] private float rampTime = 2.5f;
@@ -23,6 +24,7 @@ public class LaserTower : Tower {
     [SerializeField, Tooltip("Segundos que tarda en enfriarse del todo")] private float cooldownDuration = 3f;
 
     public override float Range => range;
+    public override int Price => price;
 
     private LineRenderer core;
     private LineRenderer glow;
