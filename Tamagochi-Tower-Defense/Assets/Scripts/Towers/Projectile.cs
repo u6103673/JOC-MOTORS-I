@@ -27,6 +27,7 @@ public class Projectile : MonoBehaviour {
         for (int i = 0; i < list.Count; i++) {
             EnemyMovement e = list[i];
             if (e == null || e.IsDead) continue;
+            if (!e.CanBeTargetedBy(TowerType.Other)) continue;
 
             Vector2 c = e.transform.position;
             Vector2 seg = to - from;

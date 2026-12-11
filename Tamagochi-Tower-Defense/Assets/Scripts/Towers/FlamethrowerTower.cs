@@ -13,6 +13,9 @@ public class FlamethrowerTower : Tower {
     [SerializeField, Tooltip("Segundos que dura la quemadura")] private float burnDuration = 3f;
     [SerializeField] private float fireAngleTolerance = 12f;
     [SerializeField, Tooltip("Material tipo Sprites/Default con la textura soft.png")] private Material flameMaterial;
+       
+    public override TowerType Type => TowerType.Flamethrower;
+
 
     public override float Range => range;
 

@@ -23,6 +23,10 @@ public abstract class Tower : MonoBehaviour {
     /// <summary>Alcance de la torre en unidades de mundo (1 casilla = 1 unidad).</summary>
     public abstract float Range { get; }
 
+    /// <summary>Tipo de torre, para los enemigos que solo ciertas torres pueden targetear.</summary>
+    public virtual TowerType Type => TowerType.Other;
+
+
     protected EnemyMovement target;
     protected float aimError = 180f;
     protected bool IsAimed => aimError <= aimTolerance;
@@ -83,6 +87,7 @@ public abstract class Tower : MonoBehaviour {
         for (int i = 0; i < list.Count; i++) {
             EnemyMovement e = list[i];
             if (e == null || e.IsDead) continue;
+            if (!e.CanBeTargetedBy(Type)) continue;
             if (Vector2.Distance(pos, e.transform.position) > r + e.HitRadius) continue;
 
             float score = e.PathProgress; // el que va mas adelantado
@@ -96,6 +101,7 @@ public abstract class Tower : MonoBehaviour {
 
     protected bool IsValidTarget(EnemyMovement e) {
         if (e == null || e.IsDead || !e.isActiveAndEnabled) return false;
+        if (!e.CanBeTargetedBy(Type)) return false;
         return Vector2.Distance(transform.position, e.transform.position) <= Range + e.HitRadius;
     }
 
