@@ -4,6 +4,7 @@ using UnityEngine;
 public class CannonTower : Tower {
     [Header("Cañon explosivo")]
     [SerializeField] private float range = 5.5f;
+    [SerializeField, Tooltip("Precio en la tienda")] private int price = 800;
     [SerializeField] private float damage = 55f;
     [SerializeField, Tooltip("Radio de la explosion")] private float explosionRadius = 1.3f;
     [SerializeField, Tooltip("Segundos entre disparos")] private float fireInterval = 1.8f;
@@ -11,6 +12,7 @@ public class CannonTower : Tower {
     [SerializeField] private CannonShell shellPrefab;
 
     public override float Range => range;
+    public override int Price => price;
 
     private float cooldown;
     public override TowerType Type => TowerType.Cannon;

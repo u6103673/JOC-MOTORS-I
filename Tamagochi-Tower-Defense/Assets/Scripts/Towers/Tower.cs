@@ -6,9 +6,8 @@ using UnityEngine;
 /// como ataca.
 /// </summary>
 public abstract class Tower : MonoBehaviour {
-    [Header("Info (para la tienda / colocacion)")]
+    [Header("Info (para la tienda)")]
     public string displayName = "Torre";
-    public int cost = 100;
 
     [Header("Puntería")]
     [SerializeField] protected float turnSpeed = 540f;
@@ -26,6 +25,8 @@ public abstract class Tower : MonoBehaviour {
     /// <summary>Tipo de torre, para los enemigos que solo ciertas torres pueden targetear.</summary>
     public virtual TowerType Type => TowerType.Other;
 
+    /// <summary>Precio de la torre en la tienda.</summary>
+    public abstract int Price { get; }
 
     protected EnemyMovement target;
     protected float aimError = 180f;
