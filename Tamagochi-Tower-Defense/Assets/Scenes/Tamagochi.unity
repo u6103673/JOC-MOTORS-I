@@ -1196,7 +1196,7 @@ Transform:
   m_GameObject: {fileID: 1412892919}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.48, y: 0.46, z: 0}
+  m_LocalPosition: {x: -6.82, y: 1.48, z: 0}
   m_LocalScale: {x: 0.4821, y: 0.4821, z: 0.4821}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1435,6 +1435,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PetMovement
   speed: 3
   canMove: 1
+  groundY: -3.47
+  minX: -8
+  maxX: 8
 --- !u!61 &1791747026
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1549,7 +1552,7 @@ Transform:
   m_GameObject: {fileID: 1791747024}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.48318, y: 0.04714, z: 0}
+  m_LocalPosition: {x: 2.75, y: -3.47, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
