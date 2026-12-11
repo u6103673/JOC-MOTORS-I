@@ -96,18 +96,15 @@ public class Economy : MonoBehaviour {
 		var go = new GameObject("Money", typeof(RectTransform));
 		go.transform.SetParent(canvasGo.transform, false);
 		var rt = (RectTransform)go.transform;
-		rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 1f);
-		rt.anchoredPosition = new Vector2(30f, -82f);
+		rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+		rt.anchoredPosition = new Vector2(-18f, -30f);
 		rt.sizeDelta = new Vector2(420f, 50f);
 
 		label = go.AddComponent<Text>();
 		label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 		label.fontSize = 40;
 		label.fontStyle = FontStyle.Bold;
-		label.alignment = TextAnchor.MiddleLeft;
+		label.alignment = TextAnchor.MiddleRight;
 		label.raycastTarget = false;
-		var outline = go.AddComponent<Outline>();
-		outline.effectColor = new Color(0f, 0f, 0f, 0.8f);
-		outline.effectDistance = new Vector2(2f, -2f);
 	}
 }

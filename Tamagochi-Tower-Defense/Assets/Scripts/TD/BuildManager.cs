@@ -223,60 +223,61 @@ public class BuildManager : MonoBehaviour {
         module.AssignDefaultActions();
     }
 
-    private void BuildShopUI() {
-        var canvasGo = new GameObject("ShopUI");
-        canvasGo.transform.SetParent(transform, false);
-        var canvas = canvasGo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 90;
-        var scaler = canvasGo.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        canvasGo.AddComponent<GraphicRaycaster>();
+    	private void BuildShopUI() {
+		var canvasGo = new GameObject("ShopUI");
+		canvasGo.transform.SetParent(transform, false);
+		var canvas = canvasGo.AddComponent<Canvas>();
+		canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+		canvas.sortingOrder = 90;
+		var scaler = canvasGo.AddComponent<CanvasScaler>();
+		scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+		scaler.referenceResolution = new Vector2(1920, 1080);
+		canvasGo.AddComponent<GraphicRaycaster>();
 
-        const float w = 190f, h = 210f, gap = 14f;
-        float total = towers.Length * w + (towers.Length + 1) * gap;
+		const float w = 175f, h = 150f, gap = 10f;
+		float total = towers.Length * h + (towers.Length + 1) * gap;
 
-        RectTransform panel = NewRect("Panel", canvasGo.transform);
-        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0f);
-        panel.anchoredPosition = new Vector2(0f, 18f);
-        panel.sizeDelta = new Vector2(total, h + gap * 2f);
-        panel.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
 
-        for (int i = 0; i < towers.Length; i++) {
-            int index = i;
-            Tower t = towers[i];
-            var sb = new ShopButton { tower = t };
+		RectTransform panel = NewRect("Panel", canvasGo.transform);
+		panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(1f, 0.5f);
+		panel.anchoredPosition = new Vector2(-18f, 0f);
+		panel.sizeDelta = new Vector2(w + gap * 2f, total);
+		panel.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.55f);
 
-            RectTransform rt = NewRect("Btn_" + t.displayName, panel);
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = new Vector2(gap + i * (w + gap), 0f);
+		for (int i = 0; i < towers.Length; i++) {
+			int index = i;
+			Tower t = towers[i];
+			var sb = new ShopButton { tower = t };
 
-            sb.background = rt.gameObject.AddComponent<Image>();
-            var btn = rt.gameObject.AddComponent<Button>();
-            btn.transition = Selectable.Transition.None;
-            btn.onClick.AddListener(() => Select(index));
-            sb.outline = rt.gameObject.AddComponent<Outline>();
-            sb.outline.effectColor = Gold;
-            sb.outline.effectDistance = new Vector2(5f, -5f);
-            sb.outline.enabled = false;
+			RectTransform rt = NewRect("Btn_" + t.displayName, panel);
+			rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
+			rt.sizeDelta = new Vector2(w, h);
+			rt.anchoredPosition = new Vector2(0f, -(gap + i * (h + gap)));
 
-            // icono = base + torreta
-            var (baseSprite, turretSprite) = IconSprites(t);
-            var iconBase = NewImage("IconBase", rt, baseSprite, new Vector2(0f, 28f), 120f);
-            var iconTurret = NewImage("IconTurret", rt, turretSprite, new Vector2(0f, 28f), 120f);
-            sb.icons = new[] { iconBase, iconTurret };
+			sb.background = rt.gameObject.AddComponent<Image>();
+			var btn = rt.gameObject.AddComponent<Button>();
+			btn.transition = Selectable.Transition.None;
+			btn.onClick.AddListener(() => Select(index));
+			sb.outline = rt.gameObject.AddComponent<Outline>();
+			sb.outline.effectColor = Gold;
+			sb.outline.effectDistance = new Vector2(5f, -5f);
+			sb.outline.enabled = false;
 
-            Text name = NewText("Name", rt, 24, TextAnchor.MiddleCenter, new Vector2(0f, -56f), new Vector2(w, 34f));
-            name.text = "<b>[" + (i + 1) + "]</b> " + t.displayName;
-            sb.price = NewText("Price", rt, 34, TextAnchor.MiddleCenter, new Vector2(0f, -88f), new Vector2(w, 44f));
-            sb.price.fontStyle = FontStyle.Bold;
-            sb.price.text = Economy.Symbol + " " + t.Price;
+			// icono = base + torreta
+			var (baseSprite, turretSprite) = IconSprites(t);
+			var iconBase = NewImage("IconBase", rt, baseSprite, new Vector2(0f, 30f), 80f);
+			var iconTurret = NewImage("IconTurret", rt, turretSprite, new Vector2(0f, 30f), 80f);
+			sb.icons = new[] { iconBase, iconTurret };
 
-            buttons.Add(sb);
-        }
-    }
+			Text name = NewText("Name", rt, 20, TextAnchor.MiddleCenter, new Vector2(0f, -28f), new Vector2(w, 24f));
+			name.text = "<b>[" + (i + 1) + "]</b> " + t.displayName;
+			sb.price = NewText("Price", rt, 30, TextAnchor.MiddleCenter, new Vector2(0f, -54f), new Vector2(w, 36f));
+			sb.price.fontStyle = FontStyle.Bold;
+			sb.price.text = Economy.Symbol + " " + t.Price;
+
+			buttons.Add(sb);
+		}
+	}
 
     private void RefreshShop() {
         for (int i = 0; i < buttons.Count; i++) {
