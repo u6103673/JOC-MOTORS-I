@@ -4,7 +4,6 @@ using UnityEngine;
 public class MachineGunTower : Tower {
     [Header("Metralleta")]
     [SerializeField] private float range = 3.5f;
-    [SerializeField, Tooltip("Precio en la tienda")] private int price = 150;
     [SerializeField] private float damage = 6f;
     [SerializeField, Tooltip("Disparos por segundo")] private float fireRate = 8f;
     [SerializeField] private float bulletSpeed = 14f;
@@ -13,7 +12,6 @@ public class MachineGunTower : Tower {
     [SerializeField] private Projectile bulletPrefab;
 
     public override float Range => range;
-    public override int Price => price;
 
     private float cooldown;
     private bool leftBarrel;

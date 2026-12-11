@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 218054011200324719}
   - component: {fileID: -923196650197732570}
   - component: {fileID: -6047625966397615288}
-  - component: {fileID: 4053688984335310788}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -173,19 +172,4 @@ MonoBehaviour:
   rb: {fileID: -923196650197732570}
   moveSpeed: 4
   hitRadius: 0.3
-  damageToBase: 10
---- !u!114 &4053688984335310788
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4744834957053058479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e645c51c136f894196a736f08655ece, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 20
-  reward: 20
-  showHealthBar: 1
+  damageToBase: 1
