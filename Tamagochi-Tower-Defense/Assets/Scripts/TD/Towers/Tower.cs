@@ -61,13 +61,15 @@ public abstract class Tower : MonoBehaviour {
     protected virtual void Update() {
         float dt = Time.deltaTime;
 
-        	if (lifetime > 0f) {
-			    lifeLeft -= dt;
-			    UpdateLife();
-			    if (lifeLeft <= 0f) {
+		if (lifetime > 0f) {
+			// el temps de vida només baixa mentre hi ha enemics vius
+			if (EnemyMovement.Active.Count > 0) lifeLeft -= dt;
+			UpdateLife();
+			if (lifeLeft <= 0f) {
 				Destroy(gameObject);
 				return;
 			}
+		
 		}
 
         retargetTimer -= dt;
