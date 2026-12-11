@@ -1,2 +1,15 @@
 fileFormatVersion: 2
 guid: bd921d5d6b6749c4f97b0cbc9a27609a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - turret: {instanceID: 0}
+  - firePoint: {instanceID: 0}
+  - muzzleFlash: {instanceID: 0}
+  - beamMaterial: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

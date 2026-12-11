@@ -106,13 +106,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CannonTower
   displayName: "Ca\xF1\xF3n explosivo"
-  cost: 200
   turnSpeed: 540
   aimTolerance: 8
   turret: {fileID: 2925114054112311872}
   firePoint: {fileID: 6443149774599072559}
   muzzleFlash: {fileID: 6844546220062399648}
+  lifetime: 90
+  warnTime: 8
+  showLifeBar: 1
   range: 5.5
+  price: 350
   damage: 55
   explosionRadius: 1.3
   fireInterval: 1.8
