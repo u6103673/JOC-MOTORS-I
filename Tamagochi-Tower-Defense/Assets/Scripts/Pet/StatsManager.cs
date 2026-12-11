@@ -57,6 +57,7 @@ public class StatsManager : MonoBehaviour
     public void Feed(float amount = 25f)
     {
         currentHunger = Mathf.Clamp(currentHunger + amount, 0f, maxStat);
+        Debug.Log($"Feed cridat (+{amount}). Nova gana: {currentHunger} | Slider null? {hungerSlider == null}");
         UpdateUI();
     }
 

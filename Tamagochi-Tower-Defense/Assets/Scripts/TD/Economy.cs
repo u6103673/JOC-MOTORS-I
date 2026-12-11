@@ -24,7 +24,15 @@ public class Economy : MonoBehaviour {
 	[SerializeField, Tooltip("Diners que afegeix la tecla L")] private int cheatAmount = 100;
 
 	private void Awake() {
+		if(main != null && main != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+
 		main = this;
+		DontDestroyOnLoad(gameObject);
+
 		Money = startingMoney;
 		BuildUI();
 		Refresh();
