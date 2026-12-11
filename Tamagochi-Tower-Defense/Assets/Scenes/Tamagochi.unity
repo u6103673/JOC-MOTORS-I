@@ -1062,8 +1062,9 @@ MonoBehaviour:
   statsManager: {fileID: 2133472437}
   petMovement: {fileID: 1791747025}
   targetCamera: {fileID: 1891674987}
-  passesRequired: 3
+  passesRequired: 4
   hygieneGain: 25
+  passCooldown: 0.4
 --- !u!50 &1412892921
 Rigidbody2D:
   serializedVersion: 5
@@ -1174,7 +1175,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: db750325989564987a34393247d883b4, type: 3}
   m_Color: {r: 0.61928797, g: 0.89433956, b: 0.8915695, a: 1}
@@ -1468,7 +1469,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.018208265, y: 0.000000059604645}
+  m_Offset: {x: -0.005371809, y: 0.012836337}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -1478,7 +1479,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.9005871, y: 1.7427796}
+  m_Size: {x: 1.207448, y: 1.2550154}
   m_EdgeRadius: 0
 --- !u!212 &1791747027
 SpriteRenderer:
