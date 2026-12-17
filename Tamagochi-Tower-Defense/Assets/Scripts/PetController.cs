@@ -1,7 +1,10 @@
+using System.IO;
 using UnityEngine;
 
 public class PetController : MonoBehaviour
 {
+    public static PetController Instance { get; private set; }
+
     [Header("Valors inicials Tamagochi")]
     [SerializeField] private int VIDA_INICIAL = 100;
     [SerializeField] private int GANA_INICIAL = 100;
@@ -11,21 +14,30 @@ public class PetController : MonoBehaviour
     [SerializeField] private ObjectPet objActual;
     [SerializeField] private ObjectPet objAnt;
 
+    [Header("Guardat")]
+    [SerializeField] private ObjectPetRegistry registre;
+    [SerializeField] private bool ignorarDesat = false;   // només per proves a l'editor
+
     [Header("Valors actuals")]
     [SerializeField] private int vida;
     [SerializeField] private int gana;
     [SerializeField] private int afecte;
 
     private const int MIN = 0;
+    private string idPendent = "";   // id desat que no s'ha pogut recuperar
+    private string RutaSave => Path.Combine(Application.persistentDataPath, "pet.json");
 
     // Calcul de la vida/gana/afecte del tamagochi
-    private int vidaMax() {
+    private int vidaMax()
+    {
         return VIDA_INICIAL + (objActual != null ? objActual.perVida(VIDA_INICIAL) : 0);
     }
-    private int ganaMax(){
+    private int ganaMax()
+    {
         return GANA_INICIAL + (objActual != null ? objActual.perGana(GANA_INICIAL) : 0);
     }
-    private int afecteMax(){
+    private int afecteMax()
+    {
         return AFECTE_INICIAL + (objActual != null ? objActual.perAfecte(AFECTE_INICIAL) : 0);
     }
 
@@ -39,23 +51,50 @@ public class PetController : MonoBehaviour
         }
         objAnt = objActual;
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start() {
-        vida = VIDA_INICIAL;
-        gana = GANA_INICIAL;
-        afecte = AFECTE_INICIAL;
 
-        aplicarMod();
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        if (Instance != this) return;   // el duplicat no ha de fer res
+
+        if (ignorarDesat || !Carregar())
+        {
+            // Primera partida (o proves): valors inicials + modificadors de l'objecte de l'inspector
+            vida = VIDA_INICIAL;
+            gana = GANA_INICIAL;
+            afecte = AFECTE_INICIAL;
+
+            aplicarMod();
+        }
+        else
+        {
+            // Evita que Update() cridi equiparObjecte i reinici les stats
+            objAnt = objActual;
+        }
     }
 
     // Modificadors de les estadistiques
-    public void modVida(int valor){
+    public void modVida(int valor)
+    {
         vida = Mathf.Clamp(vida + valor, MIN, vidaMax());
     }
-    public void modGana(int valor){
+    public void modGana(int valor)
+    {
         gana = Mathf.Clamp(gana + valor, MIN, ganaMax());
     }
-    public void modAfecte(int valor){
+    public void modAfecte(int valor)
+    {
         afecte = Mathf.Clamp(afecte + valor, MIN, afecteMax());
     }
 
@@ -82,13 +121,73 @@ public class PetController : MonoBehaviour
         afecte = Mathf.Clamp(afecte, MIN, afecteMax());
 
         objAnt = objActual;
+
+        idPendent = "";   // s'ha triat un objecte nou (o cap): ja no hi ha res pendent
+        Guardar();
     }
+
     // Update is called once per frame
-    void Update() {
+    void Update()
+    {
+        if (Instance != this) return;
+
         if (objActual != objAnt)
         {
             equiparObjecte(objActual);
         }
+    }
+
+    // Guardat i carrega
+    public void Guardar()
+    {
+        var dades = new PetSaveData
+        {
+            vida = vida,
+            gana = gana,
+            afecte = afecte,
+            idObjecte = objActual != null ? objActual.name : idPendent
+        };
+        File.WriteAllText(RutaSave, JsonUtility.ToJson(dades));
+    }
+
+    private bool Carregar()
+    {
+        if (!File.Exists(RutaSave)) return false;
+
+        var dades = JsonUtility.FromJson<PetSaveData>(File.ReadAllText(RutaSave));
+        if (dades == null) return false;
+
+        ObjectPet trobat = registre != null ? registre.Trobar(dades.idObjecte) : null;
+
+        if (trobat == null && !string.IsNullOrEmpty(dades.idObjecte))
+        {
+            idPendent = dades.idObjecte;   // el conservem perquè no es perdi en guardar
+            Debug.LogWarning("No s'ha pogut recuperar l'objecte '" + dades.idObjecte + "'. Revisa el registre.");
+        }
+        objActual = trobat;
+
+        // Els valors desats ja inclouen els modificadors de l'objecte,
+        // per aixo s'assignen directament i no es crida aplicarMod().
+        vida = Mathf.Clamp(dades.vida, MIN, vidaMax());
+        gana = Mathf.Clamp(dades.gana, MIN, ganaMax());
+        afecte = Mathf.Clamp(dades.afecte, MIN, afecteMax());
+        return true;
+    }
+
+    [ContextMenu("Esborrar desat")]
+    private void EsborrarDesat()
+    {
+        if (File.Exists(RutaSave)) File.Delete(RutaSave);
+        Debug.Log("Desat esborrat.");
+    }
+
+    void OnApplicationPause(bool pause)
+    {
+        if (pause && Instance == this) Guardar();
+    }
+    void OnApplicationQuit()
+    {
+        if (Instance == this) Guardar();
     }
 
     // Getters de les estadistiques
@@ -99,4 +198,13 @@ public class PetController : MonoBehaviour
     public int getVidaMax() => vidaMax();
     public int getGanaMax() => ganaMax();
     public int getAfecteMax() => afecteMax();
+}
+
+[System.Serializable]
+public class PetSaveData
+{
+    public int vida;
+    public int gana;
+    public int afecte;
+    public string idObjecte;   // buit si no hi ha cap objecte equipat
 }
