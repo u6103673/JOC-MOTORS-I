@@ -23,6 +23,11 @@ public class PetController : MonoBehaviour
     [SerializeField] private int gana;
     [SerializeField] private int afecte;
 
+    [Header("Energia (només lectura)")]
+    [SerializeField] private int energia;
+    [SerializeField] private int energiaMax;
+    [SerializeField, Range(0, 100)] private int energiaPercent;
+
     private const int MIN = 0;
     private string idPendent = "";   // id desat que no s'ha pogut recuperar
     private string RutaSave => Path.Combine(Application.persistentDataPath, "pet.json");
@@ -135,6 +140,9 @@ public class PetController : MonoBehaviour
         {
             equiparObjecte(objActual);
         }
+        energia = getEnergia();
+        energiaMax = getEnergiaMax();
+        energiaPercent = getEnergiaPercent();
     }
 
     // Guardat i carrega
@@ -198,6 +206,20 @@ public class PetController : MonoBehaviour
     public int getVidaMax() => vidaMax();
     public int getGanaMax() => ganaMax();
     public int getAfecteMax() => afecteMax();
+
+    // Energia: suma de vida + gana + afecte
+    public int getEnergia() => vida + gana + afecte;
+    public int getEnergiaMax() => vidaMax() + ganaMax() + afecteMax();
+
+    // Energia en rang 0..1 (ideal per a una barra d'UI)
+    public float getEnergia01()
+    {
+        int max = getEnergiaMax();
+        return max > 0 ? (float)getEnergia() / max : 0f;
+    }
+
+    // Energia en percentatge 0..100
+    public int getEnergiaPercent() => Mathf.RoundToInt(getEnergia01() * 100f);
 }
 
 [System.Serializable]
