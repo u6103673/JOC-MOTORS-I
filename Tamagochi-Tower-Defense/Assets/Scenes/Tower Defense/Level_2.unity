@@ -5218,9 +5218,9 @@ MonoBehaviour:
   - {fileID: 2016003205}
   - {fileID: 1692249391}
   - {fileID: 1903799093}
-  - {fileID: 0}
+  - {fileID: 1784075094}
   - {fileID: 318893373}
-  - {fileID: 0}
+  - {fileID: 520228776}
   - {fileID: 1922317977}
   - {fileID: 2082061428}
   - {fileID: 837500897}
@@ -5231,6 +5231,14 @@ MonoBehaviour:
   - {fileID: 1547804999}
   - {fileID: 1276822397}
   - {fileID: 1595010937}
+  - {fileID: 2042580270}
+  - {fileID: 1609850503}
+  - {fileID: 1992584563}
+  - {fileID: 279895740}
+  - {fileID: 557905313}
+  - {fileID: 2014859409}
+  - {fileID: 2106659610}
+  - {fileID: 2048489684}
   - {fileID: 1263426660}
 --- !u!4 &651800050
 Transform:
