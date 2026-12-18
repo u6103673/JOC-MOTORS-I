@@ -66,14 +66,14 @@ public class BaseHealth : MonoBehaviour {
 
     private void GameOver() {
         IsGameOver = true;
-        gameOverText.gameObject.SetActive(true);
         Time.timeScale = 0f;
+        EndScreen.Show(false); // pantalla de game over (Reintentar / Menu / Salir)
     }
 
     private void Win() {
         IsVictory = true;
-        victoryText.gameObject.SetActive(true);
         Time.timeScale = 0f;
+        EndScreen.Show(true); // pantalla de victoria (Reintentar / Menu / Salir)
     }
 
     private void Update() {

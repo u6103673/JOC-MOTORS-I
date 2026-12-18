@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Casilla donde se puede construir una torre (las "Cela" del mapa).
@@ -15,8 +16,20 @@ public class TowerSlot : MonoBehaviour {
     private Color baseColor;
 
     // Cualquier objeto cuyo nombre empiece por "Cela" que tenga BoxCollider2D es una casilla.
+    // Se prepara en la primera escena y en CADA escena que se cargue despues (por ejemplo,
+    // al venir desde el menu principal).
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-    private static void AutoSetup() {
+    private static void Init() {
+        SceneManager.sceneLoaded -= OnSceneLoaded; // evita duplicar la suscripcion
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        SetupSlots();
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) {
+        SetupSlots();
+    }
+
+    private static void SetupSlots() {
         var colliders = FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None);
         foreach (var c in colliders) {
             if (c.name.StartsWith("Cela") && c.GetComponent<SpriteRenderer>() != null
