@@ -22,10 +22,10 @@ public class ShopManager : MonoBehaviour
     [Header("Food Catalog")]
     public FoodItem[] foodItems = new FoodItem[]
     {
-        new FoodItem {itemName = "Xocolata", price = 15, hungerGain = 10f},
-        new FoodItem {itemName = "Plàtan", price = 20, hungerGain = 12f},
-        new FoodItem {itemName = "Kiwi", price = 40, hungerGain = 12f},
-        new FoodItem {itemName = "Melmelada", price = 60, hungerGain = 25f}
+        new FoodItem {itemName = "Xocolata", price = 15, hungerGain = 2f},
+        new FoodItem {itemName = "Plàtan", price = 20, hungerGain = 4f},
+        new FoodItem {itemName = "Kiwi", price = 40, hungerGain = 4f},
+        new FoodItem {itemName = "Melmelada", price = 60, hungerGain = 6f}
     };
 
     public void Start()
