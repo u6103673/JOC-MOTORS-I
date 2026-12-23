@@ -28,7 +28,7 @@ public static class EndScreen {
 
         var size = new Vector2(560f, 100f);
         UIKit.NewButton(root, "Reintentar", new Vector2(0f, 20f), size, UIKit.ReloadCurrentScene);
-        UIKit.NewButton(root, "Menú principal", new Vector2(0f, -100f), size, () => UIKit.LoadScene(UIKit.MenuScene));
+        UIKit.NewButton(root, "Pasar al siguiente dia", new Vector2(0f, -100f), size, () => UIKit.LoadScene(UIKit.Tamagochi));
         UIKit.NewButton(root, "Salir del juego", new Vector2(0f, -220f), size, UIKit.Quit);
     }
 }

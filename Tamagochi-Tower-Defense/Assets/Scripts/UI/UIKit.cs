@@ -8,6 +8,7 @@ using UnityEngine.UI;
 /// <summary>Utilidades compartidas para construir pantallas de UI por codigo (menu, game over...).</summary>
 public static class UIKit {
     public const string MenuScene = "MainMenu";
+    public const string Tamagochi = "Tamagochi";
 
     public static readonly Color ButtonNormal = new Color(0.14f, 0.20f, 0.30f, 0.96f);
     public static readonly Color ButtonHover = new Color(0.26f, 0.45f, 0.62f, 1f);

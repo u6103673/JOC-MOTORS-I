@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9be3c2909f54e4e4e8d1e8a5899845e0, type: 3}
+  m_Script: {fileID: 11500000, guid: 08c72485f511692468811605841a8a07, type: 3}
   m_Name: ObjectPetRegistry
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPetRegistry
   objectes:
   - {fileID: 11400000, guid: f6c6953675315e44ca85d3ea7c52579e, type: 2}
-  - {fileID: 11400000, guid: ca07b4d0feee77c4d84727796715bb1f, type: 2}
-  - {fileID: 11400000, guid: a8971a53b7050794e9cb8cc64110aacb, type: 2}
+  - {fileID: 11400000, guid: 657ad7284964f8346b7efd61af563131, type: 2}
+  - {fileID: 11400000, guid: 536ecab2c54372a459d910fc42c150a2, type: 2}
   - {fileID: 11400000, guid: 27aa3382e57420a45b10855e98eb8dc5, type: 2}
