@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler
+public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler, IDragHandler
 {
     [Serializable]
     public class IngredientData
@@ -29,6 +29,9 @@ public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler
     public StatsManager statsManager;
     public PetMovement petMovement;
 
+    [Header("Drawing and trail settings")]
+    public float minDragDistance = 8f;
+
     [Header("Hunger Settings")]
     public float plainToastHunger = 6f;
 
@@ -41,7 +44,93 @@ public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler
     private readonly List<GameObject> spawnedToppings = new List<GameObject>();
     private int selectedIndex = -1;
     private float toppingsHungerBonus = 0f;
+    private Vector2 lastPlacedLocalPoint;
+    private bool hasLastPoint = false;
 
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        TryPlaceToppingAtScreenPoint(eventData.position, eventData.pressEventCamera, forcePlace: true);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        TryPlaceToppingAtScreenPoint(eventData.position, eventData.pressEventCamera, forcePlace: false);
+    }
+
+    private void TryPlaceToppingAtScreenPoint(Vector2 screenPoint, Camera eventCamera, bool forcePlace)
+    {
+        if (toastPanel == null || !toastPanel.activeSelf)
+        {
+            return;
+        }
+
+        if (breadSliceArea == null || placedIngredientPrefab == null)
+        {
+            return;
+        }
+
+        if (selectedIndex < 0 || selectedIndex >= ingredients.Count)
+        {
+            return;
+        }
+
+        IngredientData item = ingredients[selectedIndex];
+        if (item.ownedCount <= 0)
+        {
+            return;
+        }
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            breadSliceArea,
+            screenPoint,
+            eventCamera,
+            out Vector2 localPoint))
+        {
+            return;
+        }
+
+        GameObject go = Instantiate(placedIngredientPrefab, breadSliceArea);
+        RectTransform rt = go.GetComponent<RectTransform>();
+        Image img = go.GetComponent<Image>();
+
+        if (img != null && item.icon != null)
+        {
+            img.sprite = item.icon;
+            img.SetNativeSize();
+            img.raycastTarget = false;
+        }
+
+        Vector2 itemSize;
+        Vector2 clampedPoint;
+        if (rt != null)
+        {
+            itemSize = rt.rect.size;
+            clampedPoint = ClampPointInsideArea(localPoint, itemSize);
+        }
+        else
+        {
+            itemSize = Vector2.zero;
+            clampedPoint = localPoint;
+        }
+
+        if (!forcePlace && hasLastPoint && Vector2.Distance(clampedPoint,lastPlacedLocalPoint) < minDragDistance)
+        {
+            Destroy(go);
+            return;
+        }
+
+        if (rt != null)
+        {
+            rt.anchoredPosition = clampedPoint;
+        }
+
+        lastPlacedLocalPoint = clampedPoint;
+        hasLastPoint = true;
+
+        spawnedToppings.Add(go);
+        item.usedInCurrentToast = true;
+        toppingsHungerBonus += item.hungerPerPlacement;
+    }
     private void Start()
     {
         if(toastPanel != null)
@@ -96,59 +185,6 @@ public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler
 
         selectedIndex = index;
         RefreshAllIngredientUI();
-    }
-
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if(toastPanel == null || !toastPanel.activeSelf)
-        {
-            return;
-        }
-
-        if(breadSliceArea == null || placedIngredientPrefab == null)
-        {
-            return;
-        }
-
-        if(selectedIndex < 0 || selectedIndex >= ingredients.Count)
-        {
-            return;
-        }
-
-        IngredientData item = ingredients[selectedIndex];
-        if(item.ownedCount <= 0)
-        {
-            return;
-        }
-
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            breadSliceArea,
-            eventData.position,
-            eventData.pressEventCamera,
-            out Vector2 localPoint))
-        {
-            return;
-        }
-
-        GameObject go = Instantiate(placedIngredientPrefab,breadSliceArea);
-        RectTransform rt = go.GetComponent<RectTransform>();
-        Image img = go.GetComponent<Image>();
-
-        if(img != null && item.icon != null)
-        {
-            img.sprite = item.icon;
-            img.SetNativeSize();
-            img.raycastTarget = false;
-        }
-
-        if(rt != null)
-        {
-            rt.anchoredPosition = ClampPointInsideArea(localPoint, rt.rect.size);
-        }
-
-        spawnedToppings.Add(go);
-        item.usedInCurrentToast = true;
-        toppingsHungerBonus += item.hungerPerPlacement;
     }
 
     private Vector2 ClampPointInsideArea(Vector2 point, Vector2 itemSize)
@@ -226,6 +262,8 @@ public class ToastFeedingSystem : MonoBehaviour, IPointerClickHandler
         {
             ingredients[i].usedInCurrentToast = false;
         }
+
+        hasLastPoint = false;
     }
 
     private int GetFirstOwnedIngredientIndex()
