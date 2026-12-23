@@ -9,11 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-<<<<<<< Updated upstream
   m_Script: {fileID: 11500000, guid: e7e1cd9aa83419441894ce2c307b8ff7, type: 3}
-=======
-  m_Script: {fileID: 11500000, guid: 001e0f5d66c156d4a8ca9e9e6dbd5ed1, type: 3}
->>>>>>> Stashed changes
   m_Name: Base
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPet
   percentatgeVida: 0
